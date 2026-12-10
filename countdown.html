@@ -8,6 +8,7 @@
 <title>Ceeks Christmas Countdown 🎄</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#161b32;color:#fff4e9}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 15px;background:radial-gradient(ellipse at 50% 100%,#82495f 0%,#352a49 45%,#161b32 83%)}main{width:min(100%,660px);text-align:center;padding:36px 18px}.heart{font-size:48px;line-height:1;margin-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:700;color:#e8b4b6}h1{font-size:clamp(29px,6vw,46px);letter-spacing:-.045em;line-height:1.13;margin:14px 0}p{color:#e3d2d9;line-height:1.6;margin:10px 0}.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:34px 0 25px}.tile{padding:20px 3px;background:#ffffff0e;border:1px solid #ffffff29;border-radius:15px;box-shadow:0 12px 30px #14132230}.num{font-size:clamp(30px,8vw,60px);font-weight:750;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.unit{font-size:clamp(9px,2.5vw,12px);text-transform:uppercase;letter-spacing:.09em;color:#e3bac4;margin-top:11px}.track{height:1px;background:linear-gradient(90deg,transparent,#eab3bd88,transparent);margin:28px 0}.date{font-size:14px;color:#f0d3d2}.message{font-size:18px;font-weight:550;margin-top:25px}.foot{font-size:11px;color:#d2bdca;margin-top:24px}@media(max-width:360px){main{padding:26px 0}.clock{gap:5px}.tile{padding:16px 2px}}@media(prefers-reduced-motion:no-preference){.heart{animation:beat 2.5s ease-in-out infinite}@keyframes beat{0%,100%{transform:scale(1)}45%{transform:scale(1.1)}}}
+.milestone .clock{margin:15px 0 12px}.milestone .tile{padding:13px 3px}.milestone .num{font-size:clamp(24px,6vw,40px)}.milestone .unit{margin-top:6px}
 </style>
 </head>
 <body><main>
@@ -15,6 +16,7 @@
 <div class="eyebrow">Christmas together</div>
 <h1 id="heading">Ceeks Christmas Countdown</h1>
 <p>Counting down to Bangkok 🇹🇭</p>
+<div class="eyebrow" style="margin-top:28px">🇹🇭 Landing in Bangkok</div>
 <div class="clock" role="timer" aria-label="Time until scheduled landing">
 <div class="tile"><div class="num" id="days">--</div><div class="unit">Days</div></div>
 <div class="tile"><div class="num" id="hours">--</div><div class="unit">Hours</div></div>
@@ -23,14 +25,26 @@
 </div>
 <div class="track"></div>
 <div class="date">Saturday 19 December 2026<br>6:50 pm Bangkok time · 11:50 am UK time</div>
+<div class="track"></div>
+<section class="milestone" aria-label="🚗 Leaving for the airport"><div class="eyebrow">🚗 Leaving for the airport</div><div class="clock" role="timer" aria-label="🚗 Leaving for the airport"><div class="tile"><div class="num" id="airport-days">--</div><div class="unit">days</div></div><div class="tile"><div class="num" id="airport-hours">--</div><div class="unit">hours</div></div><div class="tile"><div class="num" id="airport-minutes">--</div><div class="unit">minutes</div></div><div class="tile"><div class="num" id="airport-seconds">--</div><div class="unit">seconds</div></div></div><div class="date">Friday 18 December 2026<br>1:00 pm UK time · 8:00 pm Bangkok time</div></section>
+<div class="track"></div>
+<section class="milestone" aria-label="✈️ Take-off from Manchester"><div class="eyebrow">✈️ Take-off from Manchester</div><div class="clock" role="timer" aria-label="✈️ Take-off from Manchester"><div class="tile"><div class="num" id="takeoff-days">--</div><div class="unit">days</div></div><div class="tile"><div class="num" id="takeoff-hours">--</div><div class="unit">hours</div></div><div class="tile"><div class="num" id="takeoff-minutes">--</div><div class="unit">minutes</div></div><div class="tile"><div class="num" id="takeoff-seconds">--</div><div class="unit">seconds</div></div></div><div class="date">Friday 18 December 2026<br>9:30 pm UK time · Saturday 4:30 am Bangkok time</div></section>
 <p class="message" id="message">Every second brings us closer. ❤️</p>
-<div class="foot">Live countdown to scheduled arrival</div>
+<div class="foot">Live countdowns · UK and Bangkok time</div>
 <noscript>Please enable JavaScript to see the live countdown.</noscript>
 </main><script>
 const target=Date.parse('2026-12-19T18:50:00+07:00');
 const pad=n=>String(n).padStart(2,'0');
+function updateMilestone(prefix, at, now){
+const remaining=Math.max(0,Math.ceil((at-now)/1000));
+const values={days:Math.floor(remaining/86400),hours:Math.floor(remaining/3600)%24,minutes:Math.floor(remaining/60)%60,seconds:remaining%60};
+for(const [key,value] of Object.entries(values))document.getElementById(prefix+"-"+key).textContent=pad(value);
+}
 function tick(){
-const remaining=Math.max(0,Math.ceil((target-Date.now())/1000));
+const now=Date.now();
+updateMilestone("airport",Date.parse("2026-12-18T13:00:00Z"),now);
+updateMilestone("takeoff",Date.parse("2026-12-18T21:30:00Z"),now);
+const remaining=Math.max(0,Math.ceil((target-now)/1000));
 const values={days:Math.floor(remaining/86400),hours:Math.floor(remaining/3600)%24,minutes:Math.floor(remaining/60)%60,seconds:remaining%60};
 for(const [key,value] of Object.entries(values))document.getElementById(key).textContent=pad(value);
 if(remaining===0){document.getElementById('heading').textContent='The countdown is over!';document.getElementById('message').textContent='It’s time to be together again. ❤️';}
